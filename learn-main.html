@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100%;height:100vh;overflow:hidden;position:relative;background:url('learn-main-img.png') center/100% 100% no-repeat}
+
+.h{position:absolute;cursor:pointer;z-index:5}
+</style>
+</head>
+<body>
+
+<div class="h" style="top:14%;right:8%;width:18%;height:3%" onclick="window.parent.postMessage('open-learn-stages','*')"></div>
+<div class="h" style="top:49%;left:5%;width:44%;height:10%" onclick="window.parent.postMessage('open-learn-french','*')"></div>
+<div class="h" style="bottom:0;left:0;width:25%;height:6%" onclick="window.parent.postMessage('go-back','*')"></div>
+<div class="h" style="bottom:0;left:50%;width:25%;height:6%" onclick="window.parent.postMessage('open-ai-chat','*')"></div>
+<div class="h" style="bottom:0;right:0;width:25%;height:6%" onclick="window.parent.postMessage('open-profile-main','*')"></div>
+</body>
+</html>

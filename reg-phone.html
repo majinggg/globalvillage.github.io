@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Phone</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 100%; height: 100vh; overflow: hidden; position: relative; }
+img { width: 100%; height: 100%; display: block; object-fit: fill; }
+.hotspot { position: absolute; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="hotspot" style="top:3.5%;left:0;width:15%;height:4%;" onclick="window.parent.postMessage('go-back','*')"></div>
+<div class="hotspot" style="top:33%;left:8%;right:8%;height:4%;" onclick="window.parent.postMessage('open-reg-code','*')"></div>
+</body>
+</html>

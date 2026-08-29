@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100%;height:100vh;overflow:hidden;position:relative;background:url('profile-main-img.png') center/100% 100% no-repeat}
+
+.h{position:absolute;cursor:pointer;z-index:5}
+</style>
+</head>
+<body>
+
+<div class="h" style="top:4%;right:3%;width:12%;height:3.5%" onclick="window.parent.postMessage('open-messages','*')"></div>
+<div class="h" style="top:14%;left:50%;width:14%;height:3%" onclick="window.parent.postMessage('open-edit-profile','*')"></div>
+<div class="h" style="top:48%;right:5%;width:20%;height:2.5%" onclick="window.parent.postMessage('open-all-courses','*')"></div>
+<div class="h" style="top:66%;left:5%;right:5%;height:4%" onclick="window.parent.postMessage('open-notifications','*')"></div>
+<div class="h" style="top:75%;left:5%;right:5%;height:4%" onclick="window.parent.postMessage('open-language','*')"></div>
+<div class="h" style="bottom:0;left:0;width:25%;height:6%" onclick="window.parent.postMessage('go-back','*')"></div>
+<div class="h" style="bottom:0;left:25%;width:25%;height:6%" onclick="window.parent.postMessage('open-learn','*')"></div>
+<div class="h" style="bottom:0;left:50%;width:25%;height:6%" onclick="window.parent.postMessage('open-ai-chat','*')"></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100%;height:100vh;overflow:hidden;position:relative;background:url('edit-profile-img.png') center/100% 100% no-repeat}
+
+.h{position:absolute;cursor:pointer;z-index:5}
+</style>
+</head>
+<body>
+
+<div class="h" style="top:3%;left:2%;width:12%;height:4%" onclick="window.parent.postMessage('open-profile-main','*')"></div>
+<div class="h" style="top:72%;left:5%;right:5%;height:5%" onclick="window.parent.postMessage('open-profile-main','*')"></div>
+</body>
+</html>

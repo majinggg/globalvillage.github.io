@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalVillage</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:white;display:flex;align-items:center;justify-content:center}
+.phone{height:100vh;aspect-ratio:1500/3504;max-width:390px;position:relative;overflow:hidden;background:white;flex-shrink:0}
+.p{position:absolute;top:0;left:0;width:100%;height:100%;display:none;background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.p.active{display:block}
+.h{position:absolute;cursor:pointer;z-index:5}
+.petal{position:absolute;border-radius:50%;background:#F8BBD0;opacity:0;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}8%{opacity:.7}90%{opacity:.4}100%{transform:translateY(100vh) translateX(40px) rotate(720deg);opacity:0}}
+.dot{position:absolute;border-radius:50%;opacity:0;animation:floatUp ease-in-out infinite;pointer-events:none}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.65}50%{transform:translateY(-80px) translateX(15px) scale(1);opacity:.55}80%{opacity:.3}100%{transform:translateY(-160px) translateX(-10px) scale(.4);opacity:0}}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.8)}50%{opacity:.85;transform:scale(1.3)}}
+.wave-box{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;pointer-events:none}
+.wb{width:4px;border-radius:2px;background:#4CAF50;animation:waveBar 1.2s ease-in-out infinite}
+@keyframes waveBar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.toast{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.75);color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;text-align:center;z-index:99;pointer-events:none;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- WELCOME -->
+<div class="p active" id="page-welcome" style="background-image:url('WelcomeScreen.png')">
+  <div class="h" style="top:72.7%;left:15.5%;width:68%;height:6.1%" onclick="nav('page-reg-phone')"></div>
+</div>
+
+<!-- REG PHONE -->
+<div class="p" id="page-reg-phone" style="background-image:url('reg-phone.png')">
+  <div class="h" style="top:8.8%;left:4%;width:5.2%;height:2.1%" onclick="goBack()"></div>
+  <div class="h" style="top:37.7%;left:6.3%;width:87.2%;height:5.7%" onclick="nav('page-reg-code')"></div>
+</div>
+
+<!-- REG CODE -->
+<div class="p" id="page-reg-code" style="background-image:url('reg-code.png')">
+  <div class="h" style="top:8.6%;left:4.3%;width:4.6%;height:1.9%" onclick="goBack()"></div>
+  <div class="h" style="top:41%;left:6.2%;width:87.3%;height:5.7%" onclick="nav('page-complete-profile')"></div>
+</div>
+
+<!-- COMPLETE PROFILE -->
+<div class="p" id="page-complete-profile" style="background-image:url('info-input-screen-v2.png')">
+  <div class="h" style="top:8.6%;left:4.5%;width:4.7%;height:2.1%" onclick="goBack()"></div>
+  <div class="h" style="top:58.1%;left:6.5%;width:87.6%;height:5.7%" onclick="goHome()"></div>
+</div>
+
+<!-- HOME -->
+<div class="p" id="home" style="background-image:url('home.png')">
+  <div class="toast" id="toast">This country is locked. Go to "Learn" to complete courses and unlock it!</div>
+  <div class="h" style="top:73.1%;left:1.3%;width:24%;height:17.8%" onclick="nav('page-uk')"></div>
+  <div class="h" style="top:54.5%;left:12.1%;width:24.3%;height:16.2%" onclick="nav('page-france')"></div>
+  <div class="h" style="top:45.9%;left:59.2%;width:34.6%;height:12%" onclick="nav('page-japan')"></div>
+  <div class="h" style="top:40.5%;left:2.7%;width:26.4%;height:12.1%;cursor:not-allowed"></div>
+  <div class="h" style="top:21.7%;left:22%;width:27%;height:17.1%;cursor:not-allowed"></div>
+  <div class="h" style="top:92.9%;left:24.7%;width:24.9%;height:6.5%" onclick="nav('page-learn')"></div>
+  <div class="h" style="top:92.7%;left:50.1%;width:24.6%;height:6.7%" onclick="nav('page-ai-chat')"></div>
+  <div class="h" style="top:92.9%;left:75%;width:24.6%;height:6.5%" onclick="nav('page-profile-main')"></div>
+</div>
+
+<!-- JAPAN INTRO -->
+<div class="p" id="page-japan" style="background-image:url('japan-intro.png')">
+  <div class="petal" style="left:5%;width:8px;height:8px;animation-duration:7s;animation-delay:0s"></div>
+  <div class="petal" style="left:18%;width:6px;height:6px;animation-duration:9s;animation-delay:1.2s"></div>
+  <div class="petal" style="left:30%;width:9px;height:9px;animation-duration:6.5s;animation-delay:.5s"></div>
+  <div class="petal" style="left:42%;width:7px;height:7px;animation-duration:8s;animation-delay:2s"></div>
+  <div class="petal" style="left:55%;width:5px;height:5px;animation-duration:7.5s;animation-delay:3.5s"></div>
+  <div class="petal" style="left:65%;width:8px;height:8px;animation-duration:6s;animation-delay:1s"></div>
+  <div class="petal" style="left:75%;width:6px;height:6px;animation-duration:9.5s;animation-delay:4s"></div>
+  <div class="petal" style="left:85%;width:7px;height:7px;animation-duration:7s;animation-delay:2.5s"></div>
+  <div class="petal" style="left:92%;width:5px;height:5px;animation-duration:8.5s;animation-delay:.8s"></div>
+  <div class="petal" style="left:10%;width:7px;height:7px;animation-duration:6.5s;animation-delay:5s"></div>
+  <div class="h" style="top:5.9%;left:4.2%;width:11.1%;height:4.4%" onclick="goBack()"></div>
+  <div class="h" style="top:90%;left:5.7%;width:87%;height:6.1%" onclick="nav('page-chatlist-japan')"></div>
+</div>
+
+<!-- UK INTRO -->
+<div class="p" id="page-uk" style="background-image:url('uk-intro.png')">
+  <div class="dot" style="left:8%;top:50%;width:10px;height:10px;background:#FFB74D;animation-duration:5s;animation-delay:0s"></div>
+  <div class="dot" style="left:85%;top:35%;width:8px;height:8px;background:#F48FB1;animation-duration:6.5s;animation-delay:1s"></div>
+  <div class="dot" style="left:20%;top:65%;width:6px;height:6px;background:#81C784;animation-duration:7s;animation-delay:2s"></div>
+  <div class="dot" style="left:70%;top:58%;width:9px;height:9px;background:#FFB74D;animation-duration:5.5s;animation-delay:.5s"></div>
+  <div class="dot" style="left:42%;top:72%;width:7px;height:7px;background:#CE93D8;animation-duration:6s;animation-delay:3s"></div>
+  <div class="dot" style="left:92%;top:48%;width:8px;height:8px;background:#F48FB1;animation-duration:7.5s;animation-delay:1.5s"></div>
+  <div class="dot" style="left:12%;top:40%;width:6px;height:6px;background:#81C784;animation-duration:5.5s;animation-delay:4s"></div>
+  <div class="dot" style="left:58%;top:30%;width:7px;height:7px;background:#CE93D8;animation-duration:6s;animation-delay:2.5s"></div>
+  <div class="h" style="top:5.9%;left:4.2%;width:11.1%;height:4.4%" onclick="goBack()"></div>
+  <div class="h" style="top:90%;left:5.7%;width:87%;height:6.1%" onclick="nav('page-chatlist')"></div>
+</div>
+
+<!-- FRANCE -->
+<div class="p" id="page-france" style="background-image:url('france-intro-v2.png')">
+  <div class="star" style="left:8%;top:10%;width:3px;height:3px;animation-duration:3s;animation-delay:0s"></div>
+  <div class="star" style="left:25%;top:6%;width:2px;height:2px;animation-duration:4s;animation-delay:1s"></div>
+  <div class="star" style="left:55%;top:12%;width:3px;height:3px;animation-duration:3.5s;animation-delay:.5s"></div>
+  <div class="star" style="left:78%;top:8%;width:2px;height:2px;animation-duration:5s;animation-delay:2s"></div>
+  <div class="star" style="left:12%;top:22%;width:2px;height:2px;animation-duration:4.5s;animation-delay:1.5s"></div>
+  <div class="star" style="left:42%;top:16%;width:3px;height:3px;animation-duration:3s;animation-delay:3s"></div>
+  <div class="star" style="left:68%;top:20%;width:2px;height:2px;animation-duration:4s;animation-delay:.8s"></div>
+  <div class="star" style="left:88%;top:18%;width:2px;height:2px;animation-duration:3.5s;animation-delay:2.5s"></div>
+  <div class="star" style="left:32%;top:28%;width:3px;height:3px;animation-duration:5s;animation-delay:1.2s"></div>
+  <div class="star" style="left:50%;top:25%;width:2px;height:2px;animation-duration:4.5s;animation-delay:3.5s"></div>
+  <div class="h" style="top:5.9%;left:4.2%;width:11.1%;height:4.4%" onclick="goBack()"></div>
+  <div class="h" style="top:90%;left:5.7%;width:87%;height:6.1%" onclick="nav('page-chatlist-france')"></div>
+</div>
+
+<!-- JAPAN CHAT LIST -->
+<div class="p" id="page-chatlist-japan" style="background-image:url('japan-chatlist.png')">
+  <div class="h" style="top:6.7%;left:3%;width:10.7%;height:4.2%" onclick="goHome()"></div>
+  <div class="h" style="top:23.2%;left:79.8%;width:15.1%;height:3.1%" onclick="nav('page-chat-japan')"></div>
+  <div class="h" style="top:32.6%;left:79.8%;width:15.4%;height:3.3%" onclick="nav('page-chat-japan')"></div>
+  <div class="h" style="top:42.1%;left:79.8%;width:15.4%;height:3.3%" onclick="nav('page-chat-japan')"></div>
+  <div class="h" style="top:51.6%;left:79.5%;width:15.7%;height:3.4%" onclick="nav('page-chat-japan')"></div>
+  <div class="h" style="top:61.1%;left:79.2%;width:15.7%;height:3.6%" onclick="nav('page-chat-japan')"></div>
+</div>
+
+<!-- FRANCE CHAT LIST -->
+<div class="p" id="page-chatlist-france" style="background-image:url('france-chatlist.png')">
+  <div class="h" style="top:6.7%;left:3%;width:10.7%;height:4.2%" onclick="goHome()"></div>
+  <div class="h" style="top:23.2%;left:79.8%;width:15.1%;height:3.1%" onclick="nav('page-chat-france')"></div>
+  <div class="h" style="top:32.6%;left:79.8%;width:15.4%;height:3.3%" onclick="nav('page-chat-france')"></div>
+  <div class="h" style="top:42.1%;left:79.8%;width:15.4%;height:3.3%" onclick="nav('page-chat-france')"></div>
+  <div class="h" style="top:51.6%;left:79.5%;width:15.7%;height:3.4%" onclick="nav('page-chat-france')"></div>
+  <div class="h" style="top:61.1%;left:79.2%;width:15.7%;height:3.6%" onclick="nav('page-chat-france')"></div>
+</div>
+
+<!-- CHAT LIST -->
+<div class="p" id="page-chatlist" style="background-image:url('chat-list.png')">
+  <div class="h" style="top:6.7%;left:3%;width:10.7%;height:4.2%" onclick="goHome()"></div>
+  <div class="h" style="top:23.2%;left:79.8%;width:15.1%;height:3.1%" onclick="nav('page-chat')"></div>
+  <div class="h" style="top:32.6%;left:79.8%;width:15.4%;height:3.3%" onclick="nav('page-chat')"></div>
+  <div class="h" style="top:42.1%;left:79.8%;width:15.4%;height:3.3%" onclick="nav('page-chat')"></div>
+  <div class="h" style="top:51.6%;left:79.5%;width:15.7%;height:3.4%" onclick="nav('page-chat')"></div>
+  <div class="h" style="top:61.1%;left:79.2%;width:15.7%;height:3.6%" onclick="nav('page-chat')"></div>
+</div>
+
+<!-- JAPAN CHAT PAGE -->
+<div class="p" id="page-chat-japan" style="background-image:url('japan-chat.png')">
+  <div class="h" style="top:7.1%;left:3.3%;width:8%;height:2.9%" onclick="nav('page-chatlist-japan')"></div>
+  <div class="h" style="top:5.8%;left:13.1%;width:11.7%;height:5%" onclick="nav('page-user-profile-japan')"></div>
+  <div class="h" style="top:7.4%;left:88.1%;width:9.9%;height:2.6%" onclick="nav('page-voice-call-japan')"></div>
+</div>
+
+<!-- FRANCE CHAT PAGE -->
+<div class="p" id="page-chat-france" style="background-image:url('france-chat.png')">
+  <div class="h" style="top:7.1%;left:3.3%;width:8%;height:2.9%" onclick="nav('page-chatlist-france')"></div>
+  <div class="h" style="top:5.8%;left:13.1%;width:11.7%;height:5%" onclick="nav('page-user-profile-france')"></div>
+  <div class="h" style="top:7.4%;left:88.1%;width:9.9%;height:2.6%" onclick="nav('page-voice-call-france')"></div>
+</div>
+
+<!-- CHAT PAGE -->
+<div class="p" id="page-chat" style="background-image:url('chat-page.png')">
+  <div class="h" style="top:7.1%;left:3.3%;width:8%;height:2.9%" onclick="nav('page-chatlist')"></div>
+  <div class="h" style="top:5.8%;left:13.1%;width:11.7%;height:5%" onclick="nav('page-user-profile')"></div>
+  <div class="h" style="top:7.4%;left:88.1%;width:9.9%;height:2.6%" onclick="nav('page-voice-call')"></div>
+</div>
+
+<!-- JAPAN USER PROFILE -->
+<div class="p" id="page-user-profile-japan" style="background-image:url('japan-user-profile.png')">
+  <div class="h" style="top:6.6%;left:4.2%;width:10.1%;height:3.8%" onclick="goBack()"></div>
+  <div class="h" style="top:72.8%;left:3.6%;width:75%;height:5.5%" onclick="nav('page-chat-japan')"></div>
+</div>
+
+<!-- FRANCE USER PROFILE -->
+<div class="p" id="page-user-profile-france" style="background-image:url('france-user-profile.png')">
+  <div class="h" style="top:6.6%;left:4.2%;width:10.1%;height:3.8%" onclick="goBack()"></div>
+  <div class="h" style="top:72.8%;left:3.6%;width:75%;height:5.5%" onclick="nav('page-chat-france')"></div>
+</div>
+
+<!-- USER PROFILE -->
+<div class="p" id="page-user-profile" style="background-image:url('user-profile.png')">
+  <div class="h" style="top:6.6%;left:4.2%;width:10.1%;height:3.8%" onclick="goBack()"></div>
+  <div class="h" style="top:72.8%;left:3.6%;width:75%;height:5.5%" onclick="nav('page-chat')"></div>
+</div>
+
+<!-- VOICE CALL -->
+<div class="p" id="page-voice-call" style="background-image:url('voice-call-v3.png')">
+  <div class="wave-box">
+    <div class="wb" style="height:18px;animation-delay:0s"></div>
+    <div class="wb" style="height:28px;animation-delay:.1s"></div>
+    <div class="wb" style="height:22px;animation-delay:.2s"></div>
+    <div class="wb" style="height:38px;animation-delay:.3s"></div>
+    <div class="wb" style="height:30px;animation-delay:.4s"></div>
+    <div class="wb" style="height:42px;animation-delay:.5s"></div>
+    <div class="wb" style="height:32px;animation-delay:.6s"></div>
+    <div class="wb" style="height:20px;animation-delay:.7s"></div>
+    <div class="wb" style="height:35px;animation-delay:.8s"></div>
+    <div class="wb" style="height:25px;animation-delay:.9s"></div>
+    <div class="wb" style="height:15px;animation-delay:1s"></div>
+  </div>
+  <div class="h" style="top:5.5%;left:3%;width:11%;height:4%" onclick="goBack()"></div>
+  <div class="h" style="top:86.4%;left:42.3%;width:14.5%;height:6.4%" onclick="goBack()"></div>
+</div>
+
+<!-- JAPAN VOICE CALL -->
+<div class="p" id="page-voice-call-japan" style="background-image:url('japan-voice-call.png')">
+  <div class="wave-box">
+    <div class="wb" style="height:18px;animation-delay:0s"></div>
+    <div class="wb" style="height:28px;animation-delay:.1s"></div>
+    <div class="wb" style="height:22px;animation-delay:.2s"></div>
+    <div class="wb" style="height:38px;animation-delay:.3s"></div>
+    <div class="wb" style="height:30px;animation-delay:.4s"></div>
+    <div class="wb" style="height:42px;animation-delay:.5s"></div>
+    <div class="wb" style="height:32px;animation-delay:.6s"></div>
+    <div class="wb" style="height:20px;animation-delay:.7s"></div>
+    <div class="wb" style="height:35px;animation-delay:.8s"></div>
+    <div class="wb" style="height:25px;animation-delay:.9s"></div>
+    <div class="wb" style="height:15px;animation-delay:1s"></div>
+  </div>
+  <div class="h" style="top:5.5%;left:3%;width:11%;height:4%" onclick="goBack()"></div>
+  <div class="h" style="top:86.4%;left:42.3%;width:14.5%;height:6.4%" onclick="goBack()"></div>
+</div>
+
+<!-- FRANCE VOICE CALL -->
+<div class="p" id="page-voice-call-france" style="background-image:url('france-voice-call.png')">
+  <div class="wave-box">
+    <div class="wb" style="height:18px;animation-delay:0s"></div>
+    <div class="wb" style="height:28px;animation-delay:.1s"></div>
+    <div class="wb" style="height:22px;animation-delay:.2s"></div>
+    <div class="wb" style="height:38px;animation-delay:.3s"></div>
+    <div class="wb" style="height:30px;animation-delay:.4s"></div>
+    <div class="wb" style="height:42px;animation-delay:.5s"></div>
+    <div class="wb" style="height:32px;animation-delay:.6s"></div>
+    <div class="wb" style="height:20px;animation-delay:.7s"></div>
+    <div class="wb" style="height:35px;animation-delay:.8s"></div>
+    <div class="wb" style="height:25px;animation-delay:.9s"></div>
+    <div class="wb" style="height:15px;animation-delay:1s"></div>
+  </div>
+  <div class="h" style="top:5.5%;left:3%;width:11%;height:4%" onclick="goBack()"></div>
+  <div class="h" style="top:86.4%;left:42.3%;width:14.5%;height:6.4%" onclick="goBack()"></div>
+</div>
+
+<!-- LEARN MAIN -->
+<div class="p" id="page-learn" style="background-image:url('learn-main-img.png')">
+  <div class="h" style="top:16.1%;left:76.4%;width:15.6%;height:2.9%" onclick="nav('page-learn-stages')"></div>
+  <div class="h" style="top:92.5%;left:0.4%;width:24.3%;height:7%" onclick="goHome()"></div>
+  <div class="h" style="top:92.5%;left:50%;width:24.9%;height:7%" onclick="nav('page-ai-chat')"></div>
+  <div class="h" style="top:92.6%;left:75.2%;width:24.3%;height:6.9%" onclick="nav('page-profile-main')"></div>
+</div>
+
+<!-- LEARN STAGES -->
+<div class="p" id="page-learn-stages" style="background-image:url('learn-stages-img.png')">
+  <div class="h" style="top:7%;left:4.2%;width:9.2%;height:2.2%" onclick="nav('page-learn')"></div>
+  <div class="h" style="top:65.8%;left:12.5%;width:73.5%;height:5.3%" onclick="nav('page-course-detail')"></div>
+  <div class="h" style="top:92.4%;left:0;width:25%;height:7.6%" onclick="goHome()"></div>
+  <div class="h" style="top:92.4%;left:50%;width:25%;height:7.6%" onclick="nav('page-ai-chat')"></div>
+  <div class="h" style="top:92.4%;right:0;width:25%;height:7.6%" onclick="nav('page-profile-main')"></div>
+</div>
+
+<!-- LEARN FRENCH -->
+<div class="p" id="page-learn-french" style="background-image:url('learn-stages-img.png')">
+  <div class="h" style="top:3%;left:2%;width:14%;height:4%" onclick="nav('page-learn')"></div>
+  <div class="h" style="bottom:0;left:0;width:25%;height:6%" onclick="goHome()"></div>
+  <div class="h" style="bottom:0;left:50%;width:25%;height:6%" onclick="nav('page-ai-chat')"></div>
+  <div class="h" style="bottom:0;right:0;width:25%;height:6%" onclick="nav('page-profile-main')"></div>
+</div>
+
+<!-- COURSE DETAIL -->
+<div class="p" id="page-course-detail" style="background-image:url('course-detail-img.png')">
+  <div class="h" style="top:6.8%;left:4.8%;width:5.2%;height:2.1%" onclick="goBack()"></div>
+  <div class="h" style="top:90.4%;left:4.2%;width:91.3%;height:5.5%" onclick="nav('page-lesson-complete')"></div>
+</div>
+
+<!-- LESSON COMPLETE -->
+<div class="p" id="page-lesson-complete" style="background-image:url('lesson-complete-img.png')">
+  <div class="h" style="top:83%;left:6%;width:86.7%;height:5.6%" onclick="nav('page-learn')"></div>
+  <div class="h" style="top:90.7%;left:6.7%;width:85.7%;height:5.2%" onclick="nav('page-learn-stages')"></div>
+</div>
+
+<!-- ALL COURSES -->
+<div class="p" id="page-all-courses" style="background-image:url('all-courses-v2.png')">
+  <div class="h" style="top:7.8%;left:3%;width:11.3%;height:2.7%" onclick="goBack()"></div>
+</div>
+
+<!-- AI CHAT MAIN -->
+<div class="p" id="page-ai-chat" style="background-image:url('ai-chat-main-v3.png')">
+  <div class="h" style="top:24.7%;left:11%;width:79%;height:5.2%" onclick="nav('page-ai-chat-conv')"></div>
+  <div class="h" style="top:41.3%;left:6.7%;width:41.8%;height:8.8%" onclick="nav('page-vocab-review')"></div>
+  <div class="h" style="top:77.6%;left:39.9%;width:18.1%;height:11.5%" onclick="nav('page-tutor-profile')"></div>
+  <div class="h" style="top:92.9%;left:2.7%;width:23%;height:6.4%" onclick="goHome()"></div>
+  <div class="h" style="top:92.9%;left:25.7%;width:24%;height:6.4%" onclick="nav('page-learn')"></div>
+  <div class="h" style="top:92.9%;left:76.4%;width:20.9%;height:6.4%" onclick="nav('page-profile-main')"></div>
+</div>
+
+<!-- AI CHAT CONV -->
+<div class="p" id="page-ai-chat-conv" style="background-image:url('ai-chat-page-v2.png')">
+  <div class="h" style="top:7.4%;left:2.7%;width:9.5%;height:2.9%" onclick="nav('page-ai-chat')"></div>
+</div>
+
+<!-- PROFILE MAIN -->
+<div class="p" id="page-profile-main" style="background-image:url('profile-main-img.png')">
+  <div class="h" style="top:7%;left:87.8%;width:5.5%;height:2.1%" onclick="nav('page-messages')"></div>
+  <div class="h" style="top:10.1%;left:33.7%;width:33.5%;height:16.1%" onclick="nav('page-edit-profile')"></div>
+  <div class="h" style="top:43.2%;left:74.9%;width:18.1%;height:2.3%" onclick="nav('page-all-courses')"></div>
+  <div class="h" style="top:66.2%;left:7.3%;width:86.4%;height:4.5%" onclick="nav('page-notifications')"></div>
+  <div class="h" style="top:75.7%;left:7%;width:86.7%;height:5.2%" onclick="nav('page-language')"></div>
+  <div class="h" style="top:92.8%;left:0;width:25%;height:7.2%" onclick="goHome()"></div>
+  <div class="h" style="top:92.8%;left:25%;width:25%;height:7.2%" onclick="nav('page-learn')"></div>
+  <div class="h" style="top:92.8%;left:50%;width:25%;height:7.2%" onclick="nav('page-ai-chat')"></div>
+</div>
+
+<!-- EDIT PROFILE -->
+<div class="p" id="page-edit-profile" style="background-image:url('edit-profile-img.png')">
+  <div class="h" style="top:7.9%;left:4.2%;width:9.5%;height:2.8%" onclick="goBack()"></div>
+  <div class="h" style="top:77.1%;left:6.4%;width:87.3%;height:5.5%" onclick="goBack()"></div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="p" id="page-notifications" style="background-image:url('notifications-img.png')">
+  <div class="h" style="top:7.1%;left:5.1%;width:8.9%;height:2.5%" onclick="goBack()"></div>
+  <div class="h" style="top:90.7%;left:6.7%;width:86%;height:5.2%" onclick="goBack()"></div>
+</div>
+
+<!-- MESSAGES -->
+<div class="p" id="page-messages" style="background-image:url('messages-img.png')">
+  <div class="h" style="top:7.6%;left:4.5%;width:8.9%;height:2.9%" onclick="goBack()"></div>
+</div>
+
+<!-- VOCABULARY REVIEW -->
+<div class="p" id="page-vocab-review" style="background-image:url('vocabulary-review-v2.png')">
+  <div class="h" style="top:7.1%;left:4.2%;width:9.2%;height:3.4%" onclick="goBack()"></div>
+  <div class="h" style="top:23.7%;left:3.9%;width:90.7%;height:18.8%" onclick="nav('page-pronunciation')"></div>
+</div>
+
+<!-- PRONUNCIATION PRACTICE -->
+<div class="p" id="page-pronunciation" style="background-image:url('pronunciation-v2.png')">
+  <div class="h" style="top:8.2%;left:6.7%;width:6.7%;height:2.7%" onclick="goBack()"></div>
+</div>
+
+<!-- TUTOR PROFILE -->
+<div class="p" id="page-tutor-profile" style="background-image:url('tutor-profile-v2.png')">
+  <div class="h" style="top:7.2%;left:6.4%;width:7.9%;height:3.7%" onclick="goBack()"></div>
+</div>
+
+<!-- LANGUAGE -->
+<div class="p" id="page-language" style="background-image:url('language-img.png')">
+  <div class="h" style="top:7.8%;left:4.8%;width:9.2%;height:2.9%" onclick="goBack()"></div>
+</div>
+
+</div>
+
+<script>
+var debug=false;
+var navStack=[];
+
+if(debug){
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.h').forEach(function(h){
+      h.style.background='rgba(255,0,0,0.25)';
+      h.style.border='1px solid red';
+    });
+    var info=document.createElement('div');
+    info.id='dbg';
+    info.style.cssText='position:fixed;top:10px;left:10px;background:rgba(0,0,0,0.8);color:#0f0;padding:8px 14px;font:13px monospace;z-index:9999;border-radius:6px;pointer-events:none';
+    document.body.appendChild(info);
+    document.querySelector('.phone').addEventListener('click',function(e){
+      var r=this.getBoundingClientRect();
+      var x=((e.clientX-r.left)/r.width*100).toFixed(1);
+      var y=((e.clientY-r.top)/r.height*100).toFixed(1);
+      info.textContent='X:'+x+'%  Y:'+y+'% (from top-left)';
+    });
+  });
+}
+
+function showPage(id){
+  document.querySelectorAll('.p').forEach(function(el){el.classList.remove('active')});
+  var t=document.getElementById(id);
+  if(t)t.classList.add('active');
+}
+
+function nav(id){
+  var c=document.querySelector('.p.active');
+  if(c)navStack.push(c.id);
+  showPage(id);
+}
+
+function goBack(){
+  if(navStack.length>0)showPage(navStack.pop());
+  else goHome();
+}
+
+function goHome(){
+  navStack=[];
+  showPage('home');
+}
+function showToast(){
+  var t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},1000);
+}
+</script>
+</body>
+</html>
